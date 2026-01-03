@@ -1,0 +1,5 @@
+1. Close down the servers and kill. Log memory status and vram consumptions.
+2. Garabage Collection - Clear model caches properly and check .gc.collect
+3. Reuse the models and store them (just verify which will work on reuse )
+4. # openvino integration and check-
+

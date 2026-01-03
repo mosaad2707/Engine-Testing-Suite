@@ -1,0 +1,34 @@
+# Basic Knowledge
+What is the capital of France?
+
+Explain quantum computing in simple terms.
+
+What are the main differences between Python and JavaScript?
+
+# Technical & Programming
+Write a Python function to calculate Fibonacci sequence.
+
+Create a React component for a login form.
+
+How do I set up a PostgreSQL database with Docker?
+
+# Creative Writing
+Write a short story about a robot learning to paint.
+
+Compose a poem about the changing seasons.
+
+Create marketing copy for a new smartphone with AI features.
+
+# Reasoning & Logic
+If a train leaves Station A at 60 mph and another leaves Station B at 75 mph, 
+and they are 300 miles apart, when will they meet?
+
+What are the environmental impacts of renewable energy versus fossil fuels?
+
+Explain the concept of blockchain technology.
+
+# JSON/Structured Data
+Generate a JSON object representing a user profile with the following fields: 
+name, email, age, and preferences (which should include theme, language, and notifications).
+
+Create a JSON array of 3 products, each with id, name, price, and category.

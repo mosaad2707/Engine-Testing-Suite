@@ -1,0 +1,67 @@
+# ELITS Configuration - Cross-platform
+hardware_scan:
+  enabled: true
+  generate_report: true
+  detailed_gpu_scan: true
+
+engines:
+  # Ollama - works on all platforms
+  - name: ollama
+    enabled: true
+    port: 11434
+    models:
+      - qwen2.5:3b
+      - phi4-mini:latest
+      # - qwen2.5:3b
+      # - phi4-mini:latest
+      # - llama3.1:8b
+  
+  # vLLM - CPU mode on all, GPU on Linux/Windows
+  - name: vllm
+    enabled: false
+    port: 8000
+    gpu_enabled: auto  # auto, cpu, cuda, rocm
+    models:
+      - Qwen/Qwen2.5-3B-Instruct
+      - microsoft/phi-2
+  
+  # llama.cpp - works on all platforms
+  - name: llama.cpp
+    enabled: false
+    port: 8080
+    gguf_source: huggingface  # huggingface, local
+    models:
+      - Qwen2.5-7B-Q4_0.gguf
+      - llama-3.1-8b-q4_0.gguf
+
+benchmark:
+  iterations: 3
+  timeout_seconds: 30
+  max_tokens: 512
+  temperature: 0.1
+  model_pull_timeout_seconds: 300
+  vram_monitoring: true
+
+model_cache:
+  enabled: true
+  cleanup_after_tests: true
+  max_cache_size_gb: 50
+  engine_cache_dirs:
+    ollama: ~/.ollama/models
+    vllm: ~/.cache/huggingface
+    llama.cpp: ./models/gguf
+
+prompts_file: prompts.txt
+output_dir: results
+log_level: INFO  # DEBUG, INFO, WARNING, ERROR
+
+platform_specific:
+  windows:
+    use_powershell: true
+    admin_required: false
+  macos:
+    metal_support: true
+    unified_memory: true
+  linux:
+    cuda_support: auto
+    rocm_support: auto
